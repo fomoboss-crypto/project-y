@@ -1,0 +1,92 @@
+[
+  {
+    "type": "Annotation",
+    "body": {
+      "type": "TextualBody",
+      "purpose": "tagging",
+      "value": "Woonkamer"
+    },
+    "target": {
+      "source": "/assets/ps.jpg",
+      "selector": {
+        "type": "SvgSelector",
+        "value": "<svg viewBox=\"0 0 680 640\"><polygon points=\"350,120 630,120 630,500 350,500\" /></svg>"
+      }
+    }
+  },
+  {
+    "type": "Annotation",
+    "body": {
+      "type": "TextualBody",
+      "purpose": "tagging",
+      "value": "Slaapkamer"
+    },
+    "target": {
+      "source": "/assets/ps.jpg",
+      "selector": {
+        "type": "SvgSelector",
+        "value": "<svg viewBox=\"0 0 680 640\"><polygon points=\"50,240 270,240 270,500 50,500\" /></svg>"
+      }
+    }
+  },
+  {
+    "type": "Annotation",
+    "body": {
+      "type": "TextualBody",
+      "purpose": "tagging",
+      "value": "Keuken"
+    },
+    "target": {
+      "source": "/assets/ps.jpg",
+      "selector": {
+        "type": "SvgSelector",
+        "value": "<svg viewBox=\"0 0 680 640\"><polygon points=\"520,520 630,520 630,620 520,620\" /></svg>"
+      }
+    }
+  },
+  {
+    "type": "Annotation",
+    "body": {
+      "type": "TextualBody",
+      "purpose": "tagging",
+      "value": "Badkamer"
+    },
+    "target": {
+      "source": "/assets/ps.jpg",
+      "selector": {
+        "type": "SvgSelector",
+        "value": "<svg viewBox=\"0 0 680 640\"><polygon points=\"50,520 170,520 170,620 50,620\" /></svg>"
+      }
+    }
+  },
+  {
+    "type": "Annotation",
+    "body": {
+      "type": "TextualBody",
+      "purpose": "tagging",
+      "value": "Hal"
+    },
+    "target": {
+      "source": "/assets/ps.jpg",
+      "selector": {
+        "type": "SvgSelector",
+        "value": "<svg viewBox=\"0 0 680 640\"><polygon points=\"280,520 380,520 380,620 280,620\" /></svg>"
+      }
+    }
+  },
+  {
+    "type": "Annotation",
+    "body": {
+      "type": "TextualBody",
+      "purpose": "tagging",
+      "value": "Balkon"
+    },
+    "target": {
+      "source": "/assets/ps.jpg",
+      "selector": {
+        "type": "SvgSelector",
+        "value": "<svg viewBox=\"0 0 680 640\"><polygon points=\"50,120 270,120 270,200 50,200\" /></svg>"
+      }
+    }
+  }
+]
