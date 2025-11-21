@@ -1,22 +1,20 @@
-# 🏠 3D Home Showcase Application
+# Project Y — Home Showcase
 
-A modern, interactive web application that provides an immersive digital experience for showcasing residential properties. Built with React, Three.js, and cutting-edge web technologies to deliver stunning 3D visualizations and intuitive navigation.
+Single‑page real‑estate showcase with an interactive floorplan as the primary navigation. Clicking a room loads its name, description, and photos inline below the plan. Includes an editor (/editor) to manage floorplan hotspots backed by a lightweight Express JSON API.
 
 ![Home Showcase Demo](https://img.shields.io/badge/Demo-Live-brightgreen) ![React](https://img.shields.io/badge/React-18.3.1-blue) ![Three.js](https://img.shields.io/badge/Three.js-0.169.0-orange) ![License](https://img.shields.io/badge/License-MIT-green)
 
 ## 🌟 Features
 
 ### 🗺️ Interactive Floorplan
-- **SVG-based navigation** with clickable room areas
-- **Real-time hover effects** and visual feedback
-- **Room size indicators** and labels
-- **Responsive design** that adapts to all screen sizes
+- **SVG navigation** with clickable rooms
+- **Inline room details** rendered directly below the plan
+- **Room labels and sizes** for quick orientation
+- **Responsive design** across mobile, tablet, and desktop
 
-### 🎮 3D Room Exploration
-- **Immersive 3D environments** powered by Three.js
-- **Interactive camera controls** (orbit, zoom, pan)
-- **High-quality image displays** within 3D space
-- **Smooth animations** and transitions
+### 🎮 Optional 3D Room Exploration
+- **Three.js modal** is available for demos, but not required for the task
+- **Orbit/zoom/pan** controls with clean resource cleanup
 
 ### 📱 Modern User Experience
 - **Responsive design** optimized for mobile, tablet, and desktop
@@ -25,10 +23,9 @@ A modern, interactive web application that provides an immersive digital experie
 - **Progressive enhancement** with graceful fallbacks
 
 ### 🚀 Performance Features
-- **Lazy image loading** with intersection observer
-- **3D memory management** and automatic cleanup
-- **Adaptive quality** based on device capabilities
-- **Optimized bundle size** with code splitting
+- **Lazy image loading** via Intersection Observer
+- **Aspect‑ratio preservation** in galleries and lightboxes
+- **Bundle splitting** for vendor and Three.js chunks
 
 ## 🛠️ Technology Stack
 
@@ -70,8 +67,15 @@ Before you begin, ensure you have the following installed:
    npm run dev
    ```
 
-4. **Open your browser**
-   Navigate to `http://localhost:3000` to view the application
+4. **Start the annotation API server** (for hotspots)
+   In a second terminal:
+   ```bash
+   npm run server
+   ```
+
+5. **Open your browser**
+   - App: `http://localhost:3000` (LAN enabled)
+   - API: `http://localhost:4000`
 
 ### Build for Production
 
@@ -87,31 +91,26 @@ npm run preview
 
 ```
 project-y/
-├── 📁 assets/                    # Image assets and media files
-│   ├── 824_2160.jpg             # Room photographs
-│   ├── 825_2160.jpg
-│   └── ...
-├── 📁 src/
-│   ├── 📁 components/            # React components
-│   │   ├── HouseHeader.jsx       # Property overview component
-│   │   ├── FloorPlan.jsx         # Interactive floorplan
-│   │   ├── RoomDetails.jsx       # Room information display
-│   │   ├── Room3DModal.jsx       # 3D room visualization
-│   │   ├── LazyImage.jsx         # Performance-optimized images
-│   │   └── LoadingSpinner.jsx    # Loading state component
-│   ├── 📁 data/
-│   │   └── houseData.js          # Property and room data
-│   ├── 📁 hooks/
-│   │   └── useImagePreloader.js  # Custom image preloading hook
-│   ├── 📁 utils/
-│   │   └── performance.js        # Performance optimization utilities
-│   ├── App.jsx                   # Main application component
-│   ├── main.jsx                  # Application entry point
-│   └── index.css                 # Global styles
-├── 📄 index.html                 # HTML template
-├── 📄 package.json               # Dependencies and scripts
-├── 📄 vite.config.js             # Vite configuration
-├── 📄 tailwind.config.js         # Tailwind CSS configuration
+├── public/assets/                # House & floorplan images
+├── src/
+│   ├── components/
+│   │   ├── HouseHeader.jsx       # Hero title + CTAs
+│   │   ├── SummaryRow.jsx        # Price/specs + address link
+│   │   ├── FloorPlan.jsx         # Interactive floorplan (inline details)
+│   │   ├── RoomDetails.jsx       # Inline room details block
+│   │   ├── FloorPlanAnnotated.jsx# Demo overlay from editor hotspots
+│   │   ├── FloorplanEditor.jsx   # Annotorious hotspot editor (/editor)
+│   │   ├── ImageLightbox.jsx     # Fullscreen image viewer
+│   │   └── LoadingSpinner.jsx    # Generic loader
+│   ├── data/
+│   │   ├── houseData.js          # House + rooms data (SVG coords)
+│   │   └── floorplanAnnotations.json  # Default hotspots fallback
+│   ├── utils/performance.js      # Misc perf helpers
+│   ├── App.jsx, main.jsx, index.css
+├── server/index.js               # Express API for annotations
+├── server-data/annotations.json  # Current hotspots (created at runtime)
+├── README.md, TECHNICAL_SPECIFICATIONS.md
+├── vite.config.js, eslint.config.js, tailwind.config.js
 ├── 📄 README.md                  # This file
 └── 📄 TECHNICAL_SPECIFICATIONS.md # Detailed technical documentation
 ```
@@ -187,12 +186,22 @@ camera={{
 <directionalLight position={[10, 10, 5]} intensity={1} />
 ```
 
+## 📊 Hotspot Editor & API
+
+- Editor route: `/editor`
+- Endpoints:
+  - `GET /api/annotations` → read current hotspots (or fallback)
+  - `POST /api/annotations` → write hotspots array
+  - `POST /api/annotations/reset` → restore defaults
+  - `POST /api/annotations/clear` → empty list
+- Persistence: `server-data/annotations.json` (created on first write)
+- Fallback: `src/data/floorplanAnnotations.json`
+
 ## 📊 Performance Optimization
 
 ### Image Optimization
 - **Lazy Loading**: Images load only when visible
-- **Progressive Enhancement**: Low-quality placeholders with high-quality loading
-- **Format Support**: WebP with JPEG fallbacks
+- **Aspect‑ratio**: `object-contain` and responsive container heights
 
 ### 3D Performance
 - **Adaptive Quality**: Rendering quality adjusts based on device capabilities
@@ -204,19 +213,10 @@ camera={{
 - **Tree Shaking**: Unused code elimination
 - **Asset Optimization**: Compressed and optimized assets
 
-## 🧪 Testing
+## 🧪 Quality
 
-### Running Tests
-```bash
-# Run unit tests
-npm run test
-
-# Run tests with coverage
-npm run test:coverage
-
-# Run tests in watch mode
-npm run test:watch
-```
+- Lint: `npm run lint`
+- Suggested: add unit tests for selector scaling and editor formatter
 
 ### Browser Testing
 The application is tested on:
@@ -262,8 +262,7 @@ npm run build
 
 **Images not displaying**
 - Verify image paths in `src/data/houseData.js`
-- Check that image files exist in the `assets` directory
-- Ensure proper file permissions for image assets
+- Ensure assets exist in `public/assets`
 
 **Performance issues**
 - Reduce image quality for mobile devices
